@@ -122,11 +122,9 @@ const Home = () => {
                   </p>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <img
-                        src={blog.author?.profileImage}
-                        alt={blog.author?.username}
-                        className="w-8 h-8 rounded-full"
-                      />
+                      <span className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
+                    {(blog.author?.username || "U").charAt(0).toUpperCase()}
+                      </span>
                       <span className="text-sm text-gray-700">{blog.author?.username}</span>
                     </div>
                     <div className="flex gap-3 text-sm text-gray-500">
