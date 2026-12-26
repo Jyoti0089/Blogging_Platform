@@ -84,11 +84,9 @@ const Profile = () => {
     <div className="container mx-auto px-4 py-8 max-w-5xl">
       <div className="bg-white rounded-lg shadow-md p-8 mb-8">
         <div className="flex items-start gap-6">
-          <img
-            src={profile.profileImage}
-            alt={profile.username}
-            className="w-32 h-32 rounded-full object-cover"
-          />
+          <span className="w-32 h-32 rounded-full bg-blue-600 text-white flex items-center justify-center text-5xl font-bold">
+            {(profile.username || "U").charAt(0).toUpperCase()}
+          </span>
           
           <div className="flex-1">
             {!isEditing ? (
