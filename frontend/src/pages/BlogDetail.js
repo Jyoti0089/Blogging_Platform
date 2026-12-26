@@ -19,7 +19,7 @@ const BlogDetail = () => {
 
   useEffect(() => {
     if (blog && user) {
-      setIsLiked(blog.likes?.includes(user.id));
+      setIsLiked(blog.likes?.includes(user._id));
     }
   }, [blog, user]);
 
@@ -59,7 +59,7 @@ const BlogDetail = () => {
     );
   }
 
-  const isAuthor = user && blog.author?._id === user.id;
+  const isAuthor = user && blog.author?._id === user._id;
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
@@ -95,11 +95,9 @@ const BlogDetail = () => {
             to={`/profile/${blog.author?._id}`}
             className="flex items-center gap-3 hover:opacity-80"
           >
-            <img
-              src={blog.author?.profileImage}
-              alt={blog.author?.username}
-              className="w-12 h-12 rounded-full"
-            />
+            <span className="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
+              {(blog.author?.username || "U").charAt(0).toUpperCase()}
+            </span>
             <div>
               <p className="font-semibold text-gray-800">{blog.author?.username}</p>
               <p className="text-sm text-gray-500">{blog.views} views</p>
@@ -194,11 +192,9 @@ const BlogDetail = () => {
           {blog.comments?.map((comment) => (
             <div key={comment._id} className="bg-gray-50 rounded-lg p-4">
               <div className="flex items-start gap-3">
-                <img
-                  src={comment.user?.profileImage}
-                  alt={comment.user?.username}
-                  className="w-10 h-10 rounded-full"
-                />
+               <span className="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
+                     {(comment.user?.username || "U").charAt(0).toUpperCase()}
+              </span>
                 <div className="flex-1">
                   <div className="flex items-center justify-between mb-1">
                     <p className="font-semibold text-gray-800">{comment.user?.username}</p>
