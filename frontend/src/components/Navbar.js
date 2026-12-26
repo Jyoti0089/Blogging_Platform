@@ -56,11 +56,9 @@ const Navbar = () => {
                   to={`/profile/${user?._id}`}
                   className="flex items-center gap-2 hover:opacity-80 transition"
                 >
-                  <img
-                    src={user?.profileImage || "https://via.placeholder.com/40"}
-                    alt={user?.username || "user"}
-                    className="w-8 h-8 rounded-full"
-                  />
+                <span className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
+                    {(user?.username || "U").charAt(0).toUpperCase()}
+                  </span>
                   <span className="text-gray-700 font-medium">
                     {user?.username || "User"}
                   </span>
