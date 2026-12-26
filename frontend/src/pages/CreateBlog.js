@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import ReactQuill from 'react-quill';
@@ -33,8 +33,10 @@ const CreateBlog = () => {
     ]
   };
 
+   const submitted = useRef(false);
+
   useEffect(() => {
-    if (isSuccess) {
+    if (isSuccess && submitted.current) {
       navigate('/');
       dispatch(reset());
     }
@@ -66,6 +68,8 @@ const CreateBlog = () => {
       tags: formData.tags.split(',').map(tag => tag.trim()).filter(tag => tag)
     };
 
+        submitted.current = true;
+    dispatch(reset());
     dispatch(createBlog(blogData));
   };
 
