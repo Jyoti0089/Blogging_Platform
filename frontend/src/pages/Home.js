@@ -12,7 +12,7 @@ const Home = () => {
     search: '',
     page: 1
   });
-
+  const [searchText, setSearchText] = useState('');
   const categories = ['All', 'Technology', 'Lifestyle', 'Travel', 'Food', 'Health', 'Business', 'Other'];
 
   useEffect(() => {
@@ -23,11 +23,10 @@ const Home = () => {
     setFilters({ ...filters, category: category === 'All' ? '' : category, page: 1 });
   };
 
-  const handleSearch = (e) => {
-    e.preventDefault();
-    dispatch(getBlogs(filters));
-  };
-
+ const handleSearch = (e) => {
+  e.preventDefault();
+  setFilters({ ...filters, search: searchText, page: 1 });
+};
   const handlePageChange = (newPage) => {
     setFilters({ ...filters, page: newPage });
   };
@@ -55,8 +54,8 @@ const Home = () => {
             type="text"
             placeholder="Search blogs..."
             className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            value={filters.search}
-            onChange={(e) => setFilters({ ...filters, search: e.target.value })}
+          value={searchText}
+           onChange={(e) => setSearchText(e.target.value)}
           />
           <button
             type="submit"
